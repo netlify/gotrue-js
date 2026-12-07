@@ -30,6 +30,9 @@ jobs:
           node-version: ${{ matrix.node-version }}
           check-latest: true
           package-manager-cache: false
+      # Enable corepack so we get a newer npm with security gates
+      - name: Enable Corepack for npm
+        run: corepack enable npm
       - name: log versions
         run: node --version && npm --version
       - name: Install dependencies

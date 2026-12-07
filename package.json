@@ -9,7 +9,7 @@
     "@commitlint/config-conventional": "^20.4.1",
     "@eslint/js": "^9.39.2",
     "@types/node": "^25.2.0",
-    "@vitest/coverage-v8": "^4.0.18",
+    "@vitest/coverage-v8": "^4.1.12",
     "cross-env": "^10.1.0",
     "esbuild": "^0.28.0",
     "eslint": "^9.39.2",
@@ -21,7 +21,7 @@
     "prettier": "^3.5.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.54.0",
-    "vitest": "^4.0.18"
+    "vitest": "^4.1.12"
   },
   "homepage": "https://github.com/netlify/gotrue-js",
   "keywords": [
@@ -32,6 +32,19 @@
   ],
   "license": "MIT",
   "type": "module",
+  "packageManager": "npm@11.21.3+sha512.e427fe8c4f9772d6e11ffce338ea970be8adcbb79e73f4e4938425dfcb5feb0fb586da76c183c7984e1cd51d44b370d8db6ec0735e3e48bae5609c2406271b4e",
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.21.3",
+      "onFail": "error"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "unrs-resolver@1.11.1": true,
+    "fsevents": false
+  },
   "files": [
     "src/",
     "lib/",
