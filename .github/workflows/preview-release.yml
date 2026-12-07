@@ -1,0 +1,36 @@
+name: Preview release
+
+on:
+  pull_request:
+    types: [labeled, opened, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event.action != 'labeled' }}
+
+jobs:
+  preview-release:
+    name: Publish preview package
+    if: contains(github.event.pull_request.labels.*.name, 'preview')
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read # needed by actions/checkout
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+          check-latest: true
+          package-manager-cache: false
+      - name: Enable Corepack for npm
+        run: corepack enable npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Publish to pkg.pr.new
+        run: npm exec -- pkg-pr-new publish --previewVersion # zizmor: ignore[use-trusted-publishing]

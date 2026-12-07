@@ -4,39 +4,21 @@
 
 Merge the release PR created by release-please. This automatically publishes to npm with the `latest` tag.
 
-## Pre-releases
+## Preview builds
 
-To publish a pre-release version (beta, alpha, next, etc.):
+Unreleased builds are not published to npm. To get an installable build of a pull request:
 
-1. Create a branch with the pattern `releases/<tag>/<version>`
-2. Push to that branch
+1. Add the `preview` label to the pull request (needs triage access).
+2. The `Preview release` workflow builds the package and publishes it to [pkg.pr.new](https://pkg.pr.new), then comments on the pull request with the install URL.
 
-| Branch                 | Published version | npm tag |
-| ---------------------- | ----------------- | ------- |
-| `releases/beta/1.2.3`  | `1.2.3-beta.1`    | `beta`  |
-| `releases/alpha/2.0.0` | `2.0.0-alpha.1`   | `alpha` |
-| `releases/next/1.5.0`  | `1.5.0-next.1`    | `next`  |
+Each push to a labelled pull request publishes a new preview. Previews are versioned `0.0.0-preview-<sha>`.
 
-Each push to the same branch increments the build number (`.1`, `.2`, `.3`, etc.), so you can iterate without creating new branches.
+### Installing a preview
 
-### Example workflow
+Use the URL from the pull request comment:
 
 ```bash
-# Create and push a beta branch
-git checkout -b releases/beta/1.0.0
-git push -u origin releases/beta/1.0.0
-# -> publishes 1.0.0-beta.1
-
-# Make changes and push again
-git add .
-git commit -m "fix: something"
-git push
-# -> publishes 1.0.0-beta.2
+npm install https://pkg.pr.new/gotrue-js@<pull request number or commit sha>
 ```
 
-### Installing pre-releases
-
-```bash
-npm install gotrue-js@beta          # latest beta
-npm install gotrue-js@1.0.0-beta.2  # specific version
-```
+A preview is a URL dependency. npm 12 and newer block those by default, so pass `--allow-remote=root` on that install command.
