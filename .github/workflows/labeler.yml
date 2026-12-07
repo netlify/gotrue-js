@@ -3,13 +3,14 @@ on:
   pull_request:
     types: [opened, edited]
 
+permissions: {}
+
 jobs:
   label-pr:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: write
-      issues: write
+      pull-requests: write # needed by netlify/pr-labeler-action (issues.addLabels on a pull request)
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +24,7 @@ jobs:
             { prefix: 'security', type: 'security' },
           ]
     steps:
-      - uses: netlify/pr-labeler-action@v1.1.0
+      - uses: netlify/pr-labeler-action@11d803e52ec9f473cfd78928ae1ab61d7985ab06 # v1.1.0
         if: startsWith(github.event.pull_request.title, matrix.pr.prefix)
         with:
           token: '${{ secrets.GITHUB_TOKEN }}'
