@@ -4,6 +4,13 @@
 
 - **docs-readme:** add note about using admin methods with Netlify CLI ([#234](https://github.com/netlify/gotrue-js/issues/234)) ([5f3d504](https://github.com/netlify/gotrue-js/commit/5f3d504b3694610d56027bf40ef7fbf2f1f37eaa))
 
+## [1.0.2](https://github.com/netlify/gotrue-js/compare/v1.0.1...v1.0.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* harden actions & npm ([#991](https://github.com/netlify/gotrue-js/issues/991)) ([ce2e137](https://github.com/netlify/gotrue-js/commit/ce2e137cc952981eeec5dc4f9e0bc6cee5f5627d))
+
 ## [1.0.1](https://github.com/netlify/gotrue-js/compare/v1.0.0...v1.0.1) (2026-02-26)
 
 
