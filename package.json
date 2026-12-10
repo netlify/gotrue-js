@@ -20,7 +20,7 @@
     "npm-run-all2": "^5.0.0",
     "pkg-pr-new": "0.0.95",
     "prettier": "^3.5.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.0",
     "typescript-eslint": "^8.54.0",
     "vitest": "^4.1.12"
   },
